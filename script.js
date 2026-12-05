@@ -546,15 +546,13 @@ echo -e "\\n\\e[1;33m[+] Escaneo finalizado.\\e[0m"`
     }
 
     // Dynamic Event Delegation for "Detalles Técnicos" buttons
-    if (projectsContainer) {
-        projectsContainer.addEventListener('click', (e) => {
-            const btn = e.target.closest('.card-detail-btn');
-            if (btn) {
-                const projId = btn.getAttribute('data-project');
-                openModal(projId);
-            }
-        });
-    }
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.card-detail-btn');
+        if (btn) {
+            const projId = btn.getAttribute('data-project');
+            openModal(projId);
+        }
+    });
 
     if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
     

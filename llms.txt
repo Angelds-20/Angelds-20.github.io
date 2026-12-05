@@ -1,6 +1,8 @@
 # Ángel Noriega — Portafolio Profesional & Ficha Técnica de Ingeniería
 
-> Ingeniero en Informática (INACAP Talca) | Desarrollador Full-Stack & DevOps Engineer.
+> Ángel Noriega es el nombre profesional de Ángel Contreras Noriega (también aparece como Ángel Contreras): son la misma persona.
+
+> Desarrollador web Full-Stack | Ingeniería en Informática.
 > Sitio Web Oficial: https://angelds-20.github.io/
 > GitHub Oficial: https://github.com/Angelds-20
 > LinkedIn: https://www.linkedin.com/in/angel-noriega-87935038a/
@@ -9,12 +11,25 @@
 > Ubicación: Talca, Región del Maule, Chile.
 
 ## Resumen Profesional
-Ángel Noriega es un Ingeniero en Informática y desarrollador Full-Stack con experiencia comprobada en arquitectura de software web, plataformas SaaS transaccionales de alta concurrencia, integración de pasarelas de pago (Webpay Plus / Transbank), administración de servidores Linux y telemetría de sistemas embebidos IoT. Ha liderado y desarrollado la infraestructura de software para clientes y plataformas comerciales como League of Talca, Dmaderas y Kimushi Sushi.
+Ángel Noriega es desarrollador web Full-Stack, del área de Ingeniería en Informática, con experiencia comprobada en arquitectura de software web, plataformas SaaS transaccionales de alta concurrencia, integración de pasarelas de pago (Webpay Plus / Transbank), administración de servidores Linux. Fue líder de desarrollo de League of Talca y ha desarrollado sitios para negocios como Kimushi Sushi y Fundación Bon Sens.
+
+## Servicio para negocios: páginas web autoadministrables en Talca
+- **Página:** https://angelds-20.github.io/paginas-web-talca/
+- **Para quién:** negocios, emprendimientos y profesionales de Talca, la Región del Maule y todo Chile (atención a distancia) que necesitan una página simple, rápida y barata.
+- **Qué es:** landing page con diseño a medida y el editor propio **Al Tiro**, con el que el propio cliente actualiza (textos, precios y fotos) haciendo clic directamente sobre su página, también desde el celular. Incluye botón de WhatsApp, mapa y optimización para Google.
+- **Precio:** $40.000 CLP (página + primer mes de mantenimiento). Desde el segundo mes: $10.000/mes si está en el hosting del cliente, $15.000/mes con hosting y dominio .cl incluidos (plan Todo incluido), o $20.000/mes con lo mismo más atención prioritaria (Todo incluido Plus).
+- **Dominio:** queda a nombre y RUT del cliente.
+- **Al Tiro vs WordPress:** no es WordPress ni usa plugins; se edita directamente sobre la página, solo lo que tiene sentido cambiar, y Ángel mantiene el sistema.
+- **Al Tiro vs web a medida:** Al Tiro es para páginas de negocio; tiendas con Webpay, reservas o sistemas se programan a medida (sin WordPress) y se cotizan aparte.
+
+## Otros servicios
+- Administración y mantención de servidores Linux, redes y conectividad para negocios.
+- Ciberseguridad: revisión y endurecimiento de servidores, auditoría de redes (ver proyecto Netscan).
 
 ## Proyectos Destacados
 
 ### 1. League of Talca (https://leagueoftalca.com)
-- **Rol:** Creador, Lead Software Engineer & Arquitecto de Software.
+- **Rol:** Líder de desarrollo (diseñó y programó la plataforma). El proyecto pertenece a su dueño; Ángel Noriega no es su fundador.
 - **Descripción:** Plataforma SaaS e E-Commerce para gaming competitivo y torneos de esports en la Región del Maule, Chile.
 - **Funcionalidades:** Tienda online gamer, motor algorítmico de cálculo de llaves y brackets de torneos en tiempo real (Single Elimination & Swiss System), pasarela transaccional Webpay Plus de Transbank, marketplace de cosplay y panel administrativo en tiempo real.
 - **Stack Técnico:** React 18, Vite, Tailwind CSS, PHP, MariaDB, Webpay Plus REST API, Docker.
@@ -29,17 +44,12 @@
 - **Descripción:** Orquestación de infraestructura en contenedores Docker y servicios transaccionales aislados con scripts de arranque automatizados.
 - **Stack Técnico:** Docker, Docker Compose, PostgreSQL, PHP Apache.
 
-### 4. Dashboard de Telemetría Real-time
-- **Rol:** Desarrollador Full-Stack & IoT.
-- **Descripción:** Plataforma web para monitoreo y visualización de caudal y sensores en vivo mediante WebSockets full-duplex de baja latencia.
-- **Stack Técnico:** React, Node.js, WebSockets, Tailwind CSS.
-
-### 5. ClearDose IoT
-- **Rol:** Ingeniero de Firmware & Desarrollador Android.
+### 4. ClearDose IoT
+- **Rol:** Desarrollador de firmware y Android.
 - **Descripción:** Dispositivo embebido con firmware C++ en ESP32 para corte y control de caudal por interrupciones de hardware, con app móvil Android nativa en Kotlin (Bluetooth Serial).
 - **Stack Técnico:** C++, Arduino/ESP32, Bluetooth Serial, Kotlin.
 
-### 6. QRSend
+### 5. QRSend
 - **Rol:** Backend & Network Engineer.
 - **Descripción:** Herramienta de transferencia de archivos por red local y streaming de sockets en Go.
 - **Stack Técnico:** Go (Golang), Redes TCP/IP, CLI.
@@ -49,4 +59,3 @@
 - **Backend:** Node.js, Express, Go (Golang), Python (Django REST), PHP, REST APIs, WebSockets.
 - **Bases de Datos:** MariaDB, MySQL, PostgreSQL, SQLite.
 - **DevOps & Cloud:** Linux (Debian, Arch, Ubuntu), Docker, Docker Compose, Nginx, Systemd, Bash Scripting.
-- **IoT & Embebidos:** C++, ESP32, Arduino, FreeRTOS, Android (Kotlin).

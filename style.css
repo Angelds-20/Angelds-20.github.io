@@ -23,6 +23,7 @@
     --font-sans: 'Inter', sans-serif;
     --font-title: 'IBM Plex Sans', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
+    --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif; /* títulos */
     
     /* Transitions */
     --transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -105,7 +106,7 @@ h1, h2, h3, h4 {
     letter-spacing: -0.5px;
     margin-bottom: 12px;
     color: #09090b;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
 }
 
 .section-subtitle-text {
@@ -293,10 +294,10 @@ a {
 
 .hero-monumental {
     display: block;
-    font-family: 'Syne', var(--font-title), sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(2.8rem, 6vw, 4.4rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
+    font-weight: 800;
+    letter-spacing: -0.018em;
     line-height: 0.95;
     text-transform: uppercase;
     color: #ffffff;
@@ -814,7 +815,7 @@ a {
    ========================================================================== */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
 }
 
@@ -1616,10 +1617,10 @@ a {
     text-decoration: none;
 }
 .gazu-logo .logo-bold {
-    font-family: 'Syne', var(--font-title), sans-serif;
+    font-family: var(--font-display);
     font-size: 1.8rem;
-    font-weight: 900;
-    letter-spacing: -0.04em;
+    font-weight: 800;
+    letter-spacing: -0.018em;
     color: #09090b !important;
     line-height: 1;
 }
@@ -1717,21 +1718,23 @@ a {
     margin: 0 auto;
 }
 .hero-role-tag {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 3px;
-    color: #0284c7;
-    text-transform: uppercase;
+    display: block;
+    line-height: 1.4;
+    text-transform: none;
+    font-family: var(--font-sans, 'Inter', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #52525b;
     margin-bottom: 16px;
 }
 .gazu-monumental-text {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.8rem, 5.8vw, 4.6rem);
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    font-weight: 800;
+    letter-spacing: -0.018em;
+    line-height: 1.02;
+    max-width: 14ch;
     color: #09090b;
     margin: 0 0 16px 0;
     user-select: none;
@@ -1758,7 +1761,7 @@ a {
 /* Bottom Row: Actions & Credentials */
 .gazu-hero-bottom-row {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     padding-top: 24px;
     border-top: 1px solid #f4f4f5;
@@ -1862,10 +1865,10 @@ a {
     font-weight: 800;
 }
 .pillar-col-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.4rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.018em;
     color: #09090b;
 }
 .pillar-col-desc {
@@ -1900,7 +1903,7 @@ a {
 }
 .gazu-showcase-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1fr 1.1fr;
     gap: 56px;
     align-items: center;
 }
@@ -1915,10 +1918,10 @@ a {
     margin-bottom: 10px;
 }
 .showcase-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(2.2rem, 5vw, 3.4rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
+    font-weight: 800;
+    letter-spacing: -0.018em;
     color: #09090b;
     margin-bottom: 18px;
     line-height: 1.05;
@@ -2008,7 +2011,7 @@ a {
     flex-direction: column;
 }
 .trust-item strong {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.85rem;
     font-weight: 800;
     color: #09090b;
@@ -2049,10 +2052,10 @@ a {
     color: #10b981;
 }
 .editorial-section-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 900;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    letter-spacing: -0.018em;
     color: #09090b;
     line-height: 1.15;
     margin-bottom: 16px;
@@ -2070,7 +2073,7 @@ a {
 /* Skills Grid (2x2 Grid) */
 .gazu-skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 32px;
 }
 .gazu-skill-card {
@@ -2101,7 +2104,7 @@ a {
     color: #0284c7;
 }
 .skill-category-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 800;
     color: #09090b;
@@ -2200,11 +2203,11 @@ a {
     margin-bottom: 22px;
 }
 .service-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.35rem;
     font-weight: 800;
     color: #09090b;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.018em;
     margin-bottom: 14px;
     line-height: 1.2;
 }
@@ -2263,11 +2266,11 @@ a {
     margin-bottom: 8px;
 }
 .cta-heading {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.6rem, 2.5vw, 2.1rem);
     font-weight: 800;
     color: #ffffff;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.018em;
     margin-bottom: 12px;
     line-height: 1.2;
 }
@@ -2436,4 +2439,60 @@ a {
     .gazu-trust-grid {
         grid-template-columns: 1fr;
     }
+}
+
+
+@media (max-width: 640px) {
+    .gazu-top-bar { white-space: normal; height: auto; padding: 8px 14px; line-height: 1.5; text-align: center; overflow: visible; }
+    .gazu-top-bar span { white-space: normal; }
+}
+
+/* Botón flotante de WhatsApp */
+.wa-flotante { position: fixed; right: 20px; bottom: 20px; z-index: 900; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff !important; display: grid; place-items: center; font-size: 30px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); text-decoration: none; transition: transform 0.15s ease; }
+.wa-flotante:hover { transform: scale(1.06); }
+.wa-flotante:focus-visible { outline: 3px solid #09090b; outline-offset: 3px; }
+
+/* ==========================================================================
+   Etiquetas y botones en texto normal (sin mayúsculas ni letra de máquina)
+   ========================================================================== */
+.section-meta, .stat-desc, .meta-label, .form-group label, .modal-section-title,
+.gazu-navbar a, .showcase-meta, .editorial-meta-tag, .cta-kicker, .hero-kicker-badge,
+.btn-gazu-solid, .btn-gazu-outline, .btn-whatsapp, .btn-email-cta, .btn-linkedin-cta,
+.popular-badge, .media-overlay-badge, .spec-pill, .trust-item strong, .pillar-col-link,
+.gazu-logo .logo-sub, .gazu-top-bar, .card-detail-btn, .card-link-btn, .filter-btn, .project-status, .tech-stack {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-family: var(--font-sans) !important;
+}
+.showcase-meta, .editorial-meta-tag, .cta-kicker, .section-meta { font-size: 0.95rem !important; font-weight: 600 !important; }
+.btn-gazu-solid, .btn-gazu-outline, .btn-whatsapp, .btn-email-cta, .btn-linkedin-cta { font-size: 0.95rem !important; font-weight: 600 !important; }
+.gazu-navbar a { font-size: 0.92rem !important; font-weight: 500 !important; }
+.trust-item strong { font-size: 0.95rem !important; }
+
+/* ==========================================================================
+   Proyecto estrella: League of Talca (usa los colores de esa marca)
+   ========================================================================== */
+.lot { background: #07070c; color: #d4d4d8; padding: 104px 0 96px; }
+.lot-cabeza { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+.lot-antetitulo { color: #ff8a1f; font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+.lot-titulo { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 0.98; font-size: clamp(2.6rem, 6vw, 4.6rem); color: #fff; margin-bottom: 20px; }
+.lot-bajada { font-size: 1.12rem; line-height: 1.6; color: #e4e4e7; margin-bottom: 14px; max-width: 34em; }
+.lot-rol { font-size: 0.98rem; color: #a1a1aa; margin-bottom: 26px; }
+.lot-lista { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; }
+.lot-lista li { padding-left: 18px; border-left: 2px solid #ff8a1f; line-height: 1.55; font-size: 0.95rem; color: #a1a1aa; }
+.lot-lista strong { color: #fff; }
+.lot-acciones { display: flex; gap: 14px; flex-wrap: wrap; }
+.lot-btn { background: linear-gradient(90deg, #ff4d1f, #ffa31a); color: #0a0a0a !important; font-weight: 700; padding: 14px 24px; border-radius: 6px; text-decoration: none; }
+.lot-btn-sec.card-detail-btn { background: transparent !important; color: #fff !important; border: 1px solid #3f3f46 !important; padding: 14px 22px !important; border-radius: 6px !important; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+.lot-btn:focus-visible, .lot-btn-sec:focus-visible { outline: 3px solid #ff8a1f; outline-offset: 3px; }
+.lot-principal { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #27272a; box-shadow: 0 30px 80px -20px rgba(255, 110, 30, 0.25); }
+.lot-principal img, .lot-galeria img { display: block; width: 100%; height: auto; }
+.lot-galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.lot-galeria figure { margin: 0; }
+.lot-galeria img { border-radius: 8px; border: 1px solid #27272a; }
+.lot-galeria figcaption { margin-top: 10px; font-size: 0.92rem; color: #a1a1aa; }
+@media (max-width: 900px) {
+    .lot { padding: 72px 0; }
+    .lot-cabeza { grid-template-columns: 1fr; gap: 36px; }
+    .lot-galeria { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
 }
