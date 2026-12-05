@@ -217,296 +217,66 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================================================
        TECHNICAL PROJECT MODAL (DRAWER) DATA & DELEGATION
        ========================================================================== */
+    // Detalles de cada proyecto, en lenguaje simple: problema, lo que hice y resultado
     const projectDetails = {
         league_of_talca: {
-            stack: "React 18 &bull; Vite &bull; Tailwind CSS &bull; PHP / MariaDB &bull; Webpay Plus &bull; Docker",
-            title: "League of Talca — Arquitectura SaaS & E-Commerce",
-            text: "Plataforma web de alto rendimiento para gaming competitivo y comercio electrónico en la Región del Maule. Integra sistema de torneos con cálculo algorítmico de seeds y brackets en tiempo real (eliminación simple y sistema suizo), pasarela Webpay Plus de Transbank certificada, sincronización transaccional con MariaDB y panel de control administrativo multi-rol.",
-            codeHeader: "bracketEngine.js (Motor de Torneos & Cálculo de Llaves)",
-            code: `// Motor algorítmico de torneos - League of Talca
-export async function renameParticipant(torneoId, participantId, newName, estado) {
-  const token = localStorage.getItem('token');
-  const res = await fetch(\`\${API_BASE_URL}/api/torneos/\${torneoId}/participants/\${participantId}/rename\`, {
-    method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': \`Bearer \${token}\`
-    },
-    body: JSON.stringify({ nombre: newName, estado })
-  });
-  
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || 'Error al actualizar participante');
-  }
-  return await res.json();
-}`
-        },
-        ferreteria_dmaderas: {
-            stack: "Node.js &bull; Express &bull; MySQL &bull; Webpay Plus &bull; E-Commerce",
-            title: "Dmaderas — Ferretería & Maderas Premium",
-            text: "Plataforma de comercio electrónico diseñada para venta de insumos ferreteros y maderas finas. Implementa carro de compras reactivo con persistencia local, pasarela Webpay Plus oficial (Transbank) para pagos con tarjetas bancarias chilenas, panel de inventario y generador de órdenes de despacho.",
-            codeHeader: "webpayService.js (Integración Transbank Webpay Plus)",
-            code: `// Controlador de integración Webpay Plus REST
-import { WebpayPlus } from 'transbank-sdk';
-
-export async function createTransaction(buyOrder, sessionId, amount, returnUrl) {
-  const transaction = new WebpayPlus.Transaction();
-  const response = await transaction.create(
-    buyOrder,
-    sessionId,
-    amount,
-    returnUrl
-  );
-  return response; // token y URL de redirección segura a Transbank
-}`
+            stack: "React &bull; PHP &bull; MariaDB &bull; Webpay &bull; Docker",
+            title: "League of Talca",
+            problema: "La comunidad gamer del Maule organizaba torneos, ventas y eventos por separado, a mano y por redes sociales.",
+            hice: "Como líder de desarrollo, diseñé y programé una plataforma completa: inscripción a torneos con llaves que se arman solas (eliminación directa y sistema suizo), tienda con pago por Webpay, marketplace de cosplay, sorteos, zona arcade y un panel para administrarlo todo.",
+            resultado: "Torneos con premios en dinero, comunidad y tienda funcionando en línea en leagueoftalca.com.",
+            enlace: { url: "https://leagueoftalca.com", texto: "Visitar el sitio" }
         },
         sushi_kimushi: {
-            stack: "PHP &bull; JavaScript ES6 &bull; Tailwind CSS &bull; Pedidos WhatsApp",
-            title: "Kimushi Sushi — Plataforma Gastronómica & Delivery",
-            text: "Sitio web de comercio gastronómico interactivo para local de sushi. Integra menú digital categorizado con fotos en alta resolución, carro de compras dinámico con selector de salsas/agregados y exportación instantánea del pedido preformateado a la línea de cocina vía WhatsApp.",
-            codeHeader: "cart.js (Cálculo de Pedidos y Exportación a WhatsApp)",
-            code: `// Carro interactivo y exportación a WhatsApp
-function checkoutToWhatsApp(cartItems, customerDetails) {
-  let message = '🍣 *NUEVO PEDIDO KIMUSHI SUSHI*\\n';
-  message += \`Cliente: \${customerDetails.name}\\n\`;
-  message += \`Dirección: \${customerDetails.address}\\n\\n\`;
-  
-  cartItems.forEach(item => {
-    message += \`• \${item.qty}x \${item.name} - $\${item.price * item.qty}\\n\`;
-  });
-  
-  message += \`\\n*TOTAL: $\${calculateTotal(cartItems)}*\`;
-  const url = \`https://wa.me/56953679656?text=\${encodeURIComponent(message)}\`;
-  window.open(url, '_blank');
-}`
+            stack: "PHP &bull; JavaScript &bull; Tailwind CSS &bull; WhatsApp",
+            title: "Kimushi Sushi",
+            problema: "Los pedidos llegaban por mensaje, desordenados, y había que preguntar varias veces qué quería cada cliente.",
+            hice: "Un menú digital con fotos, organizado por categorías, donde el cliente arma su pedido con agregados y salsas.",
+            resultado: "El pedido llega a WhatsApp ya ordenado, con el detalle y el total listos para cocina."
         },
         barberia_app: {
-            stack: "React &bull; Node.js &bull; Calendario Web &bull; WhatsApp Notifications",
-            title: "BarberApp — Sistema de Agendamiento Online para Barberías",
-            text: "Plataforma SaaS para barberías y salones masculinos. Los clientes seleccionan barbero, servicio (corte clásico, degradado, perfilado de barba) y horario disponible en tiempo real, recibiendo confirmación y recordatorios automatizados por WhatsApp para reducir inasistencias.",
-            codeHeader: "bookingEngine.js (Motor de Comprobación de Turnos)",
-            code: `// Motor de disponibilidad de turnos para barberos
-export function getAvailableSlots(barberId, date, bookedSlots, businessHours) {
-  const slots = generateTimeSlots(businessHours.open, businessHours.close, 30);
-  const activeBookings = bookedSlots.filter(b => b.barberId === barberId && b.date === date);
-  
-  return slots.filter(slot => !activeBookings.some(b => b.time === slot));
-}`
+            stack: "React &bull; Node.js &bull; WhatsApp",
+            title: "BarberApp",
+            problema: "Las barberías agendan por mensaje o teléfono, se topan horas y los clientes olvidan sus citas.",
+            hice: "Un sistema donde el cliente elige barbero, servicio y hora libre en tiempo real, con recordatorios por WhatsApp y un panel con las comisiones de cada barbero.",
+            resultado: "En desarrollo y próximo a lanzarse."
         },
         pos: {
-            stack: "Django &bull; React &bull; SQLite &bull; Python",
-            title: "Punto de Venta e Inventarios",
-            text: "Aplicación web integrada que maneja ventas y alertas de existencias en tiempo real. Dispone de un frontend de usuario rápido en React y un backend transaccional seguro programado en Django.",
-            codeHeader: "views.py (Django REST Framework - Stock Alertas)",
-            code: `# -*- coding: utf-8 -*-
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
-from django.shortcuts import get_object_or_404
-from .models import Product
-
-@api_view(['POST'])
-def registrar_venta(request, product_id):
-    producto = get_object_or_404(Product, pk=product_id)
-    cantidad = int(request.data.get('cantidad', 1))
-    
-    # Validar existencias críticas
-    if producto.stock - cantidad <= producto.limite_critico:
-        producto.alerta_stock = True
-        
-    producto.stock -= cantidad
-    producto.save()
-    
-    return Response({
-        'status': 'success',
-        'producto': producto.nombre,
-        'nuevo_stock': producto.stock,
-        'alerta': producto.alerta_stock
-    })`
+            stack: "React &bull; Django &bull; Python",
+            title: "Punto de venta e inventarios",
+            problema: "El stock se llevaba a mano y los productos se acababan sin aviso.",
+            hice: "Un sistema web para registrar ventas, compatible con lector de código de barras, que descuenta el stock en cada venta.",
+            resultado: "Avisa cuando un producto llega a su mínimo, antes de que se acabe."
         },
         bonsens: {
-            stack: "Docker &bull; Compose &bull; PostgreSQL &bull; PHP",
+            stack: "PHP &bull; PostgreSQL &bull; Docker",
             title: "Fundación Bon Sens",
-            text: "Orquestación de infraestructura local para la plataforma web transaccional de la fundación. Utiliza Docker para compilar contenedores aislados que simulan el entorno exacto de producción, con volumes persistentes.",
-            codeHeader: "docker-compose.yml (Definición de Servicios)",
-            code: `version: '3.8'
-
-services:
-  # Servidor Apache y PHP
-  web:
-    image: php:8.2-apache
-    container_name: bonsens_web
-    ports:
-      - "8080:80"
-    volumes:
-      - ./src:/var/www/html
-    depends_on:
-      - db
-    restart: always
-
-  # Motor PostgreSQL de Base de Datos
-  db:
-    image: postgres:15-alpine
-    container_name: bonsens_db
-    environment:
-      POSTGRES_DB: bonsens_db
-      POSTGRES_USER: angel
-      POSTGRES_PASSWORD: password123
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-
-volumes:
-  pgdata:`
-        },
-        dashboard_iot: {
-            stack: "React &bull; Node.js &bull; WebSockets &bull; Tailwind",
-            title: "Dashboard de Telemetría Real-time",
-            text: "Plataforma web para monitorear el caudal hídrico registrado por sensores físicos. Emplea WebSockets para inyectar flujos binarios al gráfico reactivo del Frontend sin retraso.",
-            codeHeader: "TelemetryView.jsx (Consumo WebSocket en React)",
-            code: `import React, { useEffect, useState } from 'react';
-import { LineChart, Line, XAxis, YAxis, Tooltip } from 'recharts';
-
-export default function TelemetryView() {
-  const [data, setData] = useState([]);
-
-  useEffect(() => {
-    // Abrir canal de datos directo al servidor local
-    const ws = new WebSocket('ws://192.168.1.50:8080/telemetry');
-    
-    ws.onmessage = (event) => {
-      const payload = JSON.parse(event.data);
-      // Mantener solo los últimos 20 puntos en el gráfico
-      setData(prev => [...prev.slice(-19), {
-        time: new Date().toLocaleTimeString(),
-        flow: payload.flowRate
-      }]);
-    };
-    
-    return () => ws.close();
-  }, []);
-
-  return (
-    <div className="chart-panel">
-      <h3>Flujo en Tiempo Real (L/min)</h3>
-      <LineChart width={500} height={240} data={data}>
-        <XAxis dataKey="time" />
-        <YAxis />
-        <Tooltip />
-        <Line type="monotone" dataKey="flow" stroke="#38bdf8" dot={false} />
-      </LineChart>
-    </div>
-  );
-}`
+            problema: "La fundación necesitaba mostrar su trabajo en varios idiomas y poder actualizarlo sin depender de un programador.",
+            hice: "Su sitio web en varios idiomas, con un administrador para que la fundación cambie el contenido, montado en un servidor ordenado y fácil de mantener.",
+            resultado: "La fundación actualiza su propio sitio."
         },
         cleardose: {
-            stack: "C++ (Arduino) &bull; Bluetooth &bull; ESP32 Interrupts",
-            title: "Automatización de Caudal IoT",
-            text: "Firmware desarrollado en C++ utilizando rutinas de interrupción por hardware para contar los pulsos mecánicos del caudalímetro, permitiendo cortar el paso de agua con relés cuando se alcanza la meta de mililitros.",
-            codeHeader: "flow_sensor.ino (Lógica de Interrupción ESP32)",
-            code: `// Medición de flujo usando interrupciones
-#include "BluetoothSerial.h"
-
-BluetoothSerial ESP_BT;
-const byte FLOW_PIN = 18;      // Pin de interrupción
-const byte RELAY_PIN = 19;     // Control relé solenoide
-volatile long pulsoCount = 0;
-long targetPulsos = 0;
-
-void IRAM_ATTR countPulses() {
-  pulsoCount++;
-}
-
-void setup() {
-  pinMode(FLOW_PIN, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(FLOW_PIN), countPulses, FALLING);
-  pinMode(RELAY_PIN, OUTPUT);
-  digitalWrite(RELAY_PIN, LOW); // Electroválvula apagada
-  
-  ESP_BT.begin("ESP32_Caudal");
-}
-
-void loop() {
-  if (ESP_BT.available()) {
-    String cmd = ESP_BT.readStringUntil('\\n');
-    if (cmd.startsWith("START:")) {
-      long ml = cmd.substring(6).toInt();
-      targetPulsos = ml * 2.25; // Constante de calibración
-      pulsoCount = 0;
-      digitalWrite(RELAY_PIN, HIGH); // Abrir paso
-    }
-  }
-  
-  if (targetPulsos > 0 && pulsoCount >= targetPulsos) {
-    digitalWrite(RELAY_PIN, LOW); // Cerrar paso automáticamente
-    ESP_BT.println("STATUS:COMPLETE");
-    targetPulsos = 0;
-  }
-}`
+            stack: "C++ &bull; ESP32 &bull; Android (Kotlin)",
+            title: "Control de caudal (ClearDose)",
+            problema: "Medir y cortar el paso de agua de forma precisa requería hacerlo a mano.",
+            hice: "Un dispositivo con microcontrolador que mide el caudal y controla una válvula, manejado desde una app Android por Bluetooth.",
+            resultado: "Prototipo funcional de control de agua desde el celular."
         },
         qrsend: {
-            stack: "Go (Golang) &bull; WebSockets &bull; LAN Networking",
-            title: "QRSend (Servidor LAN)",
-            text: "Servicio compilado en un binario portable autocontenido de Go. Genera un servidor web y actualiza bloques de datos binarios por WebSockets en red de área local para transferencias rápidas sin salida a internet.",
-            codeHeader: "stream.go (WebSocket Stream Handler en Go)",
-            code: `package main
-
-import (
-	"net/http"
-	"os"
-	"github.com/gorilla/websocket"
-)
-
-var upgrader = websocket.Upgrader{
-	ReadBufferSize:  65536,
-	WriteBufferSize: 65536,
-	CheckOrigin:     func(r *http.Request) bool { return true },
-}
-
-func handleFileStream(w http.ResponseWriter, r *http.Request) {
-	conn, err := upgrader.Upgrade(w, r, nil)
-	if err != nil {
-		return
-	}
-	defer conn.Close()
-
-	// Abrir archivo para ir adjuntando los bytes entrantes
-	file, _ := os.OpenFile("received_file", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
-	defer file.Close()
-
-	for {
-		messageType, p, err := conn.ReadMessage()
-		if err != nil {
-			break
-		}
-		if messageType == websocket.BinaryMessage {
-			file.Write(p) // Escribir chunk directo
-		}
-	}
-}`
+            stack: "Go &bull; Redes",
+            title: "QRSend",
+            problema: "Pasar archivos entre el computador y el celular suele requerir cables, cuentas o subir todo a internet.",
+            hice: "Una herramienta que envía archivos por la red local: escaneas un código QR y el archivo pasa directo.",
+            resultado: "Transferencias rápidas sin internet ni cuentas.",
+            enlace: { url: "https://github.com/Angelds-20", texto: "Ver en GitHub" }
         },
         netscan: {
-            stack: "Bash Script &bull; Nmap Auditor &bull; CLI Tools",
-            title: "Netscan Security Tool",
-            text: "Script escrito en Bash shell. Automatiza el descubrimiento de subredes locales, escaneo selectivo de puertos críticos y filtrado de cabeceras HTTP de cámaras IP vulnerables expuestas.",
-            codeHeader: "netscan.sh (Escaneo Modular)",
-            code: `#!/bin/bash
-# Netscan - Escaneo rápido y modular de cámaras locales y routers
-
-# Detectar subred por defecto
-GET_GW=$(ip route | grep default | awk '{print $3}')
-SUBNET=$(echo $GET_GW | cut -d. -f1-3)".0/24"
-
-echo -e "\\e[1;34m[*] Detectada puerta de enlace: $GET_GW\\e[0m"
-echo -e "\\e[1;34m[*] Escaneando segmento LAN: $SUBNET\\e[0m"
-
-# Buscar puertos específicos de administración / streaming de video
-nmap -p 80,8080,554 --open -sV $SUBNET | awk '
-/Nmap scan report for/ {printf "\\n\\e[1;32m[+] Dispositivo: %s\\e[0m\\n", $5}
-/open/ {printf "    -> Puerto: %s | %s\\n", $1, $3}
-'
-echo -e "\\n\\e[1;33m[+] Escaneo finalizado.\\e[0m"`
+            stack: "Bash &bull; Nmap &bull; Linux",
+            title: "Netscan",
+            problema: "Saber qué equipos están conectados a una red y qué servicios exponen toma tiempo si se revisa uno por uno.",
+            hice: "Una herramienta que revisa la red completa y muestra cada dispositivo con sus puertos y servicios abiertos.",
+            resultado: "Una auditoría rápida para detectar equipos expuestos, como cámaras o servidores.",
+            enlace: { url: "https://github.com/Angelds-20", texto: "Ver en GitHub" }
         }
     };
 
@@ -523,12 +293,16 @@ echo -e "\\n\\e[1;33m[+] Escaneo finalizado.\\e[0m"`
         modalStack.innerHTML = data.stack;
         modalTitle.textContent = data.title;
 
+        const enlace = data.enlace
+            ? `<a class="modal-enlace" href="${data.enlace.url}" target="_blank" rel="noopener">${data.enlace.texto}</a>`
+            : '';
         modalBody.innerHTML = `
-            <p class="modal-text">${data.text}</p>
-            <div class="modal-code-wrapper">
-                <div class="modal-section-title">${data.codeHeader}</div>
-                <pre class="modal-code-block"><code>${escapeHTML(data.code)}</code></pre>
-            </div>
+            <dl class="modal-historia">
+                <dt>El problema</dt><dd>${data.problema}</dd>
+                <dt>Lo que hice</dt><dd>${data.hice}</dd>
+                <dt>El resultado</dt><dd>${data.resultado}</dd>
+            </dl>
+            ${enlace}
         `;
 
         modal.classList.add('active');
