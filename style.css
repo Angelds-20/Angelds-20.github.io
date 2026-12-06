@@ -2503,3 +2503,20 @@ a {
 .modal-historia dd { margin: 0 0 22px; padding: 0; color: #d4d4d8; line-height: 1.6; font-size: 1rem; }
 .modal-enlace { display: inline-block; width: fit-content; align-self: flex-start; margin-top: 6px; padding: 12px 20px; background: #ffffff; color: #09090b !important; border-radius: 4px; text-decoration: none; font-weight: 600; }
 .modal-enlace:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+
+/* ==========================================================================
+   Posicionamiento 2026-12: dos ofertas, precios "desde" y FAQ en portada
+   ========================================================================== */
+.offer-group { display: inline-block; align-self: flex-start; margin-bottom: 16px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #52525b; border: 1px solid #d4d4d8; border-radius: 2px; padding: 3px 8px; }
+.service-price { font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.015em; color: #09090b; margin: 2px 0 12px; line-height: 1.1; }
+.service-price small { display: block; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; color: #71717a; letter-spacing: 0; margin-top: 4px; }
+.b2b-section { background: #fafafa; border-top: 1px solid #e4e4e7; }
+.b2b-section .gazu-services-grid { margin-bottom: 0; }
+.home-faq { border-top: 1px solid #e4e4e7; }
+.home-faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 10px; }
+.home-faq-list details { border: 1px solid #e4e4e7; border-radius: 4px; background: #fff; padding: 0 20px; }
+.home-faq-list summary { cursor: pointer; padding: 18px 0; font-weight: 600; color: #09090b; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.home-faq-list summary::-webkit-details-marker { display: none; }
+.home-faq-list summary::after { content: '+'; font-family: var(--font-mono); font-size: 1.2rem; color: #71717a; }
+.home-faq-list details[open] summary::after { content: '–'; }
+.home-faq-list details p { color: #52525b; padding-bottom: 18px; line-height: 1.6; font-size: 0.95rem; }

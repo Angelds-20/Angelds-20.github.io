@@ -223,16 +223,16 @@ document.addEventListener('DOMContentLoaded', () => {
             stack: "React &bull; PHP &bull; MariaDB &bull; Webpay &bull; Docker",
             title: "League of Talca",
             problema: "La comunidad gamer del Maule organizaba torneos, ventas y eventos por separado, a mano y por redes sociales.",
-            hice: "Como líder de desarrollo, diseñé y programé una plataforma completa: inscripción a torneos con llaves que se arman solas (eliminación directa y sistema suizo), tienda con pago por Webpay, marketplace de cosplay, sorteos, zona arcade y un panel para administrarlo todo.",
-            resultado: "Torneos con premios en dinero, comunidad y tienda funcionando en línea en leagueoftalca.com.",
-            enlace: { url: "https://leagueoftalca.com", texto: "Visitar el sitio" }
+            hice: "Como líder de desarrollo, diseñé la arquitectura y programé la plataforma completa: motor de torneos (eliminación directa y Sistema Suizo), Webpay Plus con máquina de estados de pedidos y reserva de stock, marketplace multi-vendedor con cosplay, roles y permisos granulares, servidor Netplay con WebRTC y módulo de arriendos en Laravel.",
+            resultado: "Plataforma en producción en leagueoftalca.com, protegida con rate limiting, honeypot anti-bots y hardening del servidor.",
+            enlace: { url: "caso-league-of-talca/", texto: "Leer el caso de estudio completo" }
         },
         sushi_kimushi: {
             stack: "PHP &bull; JavaScript &bull; Tailwind CSS &bull; WhatsApp",
-            title: "Kimushi Sushi",
-            problema: "Los pedidos llegaban por mensaje, desordenados, y había que preguntar varias veces qué quería cada cliente.",
-            hice: "Un menú digital con fotos, organizado por categorías, donde el cliente arma su pedido con agregados y salsas.",
-            resultado: "El pedido llega a WhatsApp ya ordenado, con el detalle y el total listos para cocina."
+            title: "Plantilla: Kimushi Sushi",
+            problema: "En muchos locales de comida los pedidos llegan por mensaje, desordenados, y hay que preguntar varias veces qué quiere cada cliente.",
+            hice: "Una plantilla de ejemplo (el local es ficticio): menú digital con fotos, organizado por categorías, donde el cliente arma su pedido con agregados y salsas.",
+            resultado: "Lista para adaptar a un restaurante real: el pedido llega a WhatsApp ya ordenado, con el detalle y el total."
         },
         barberia_app: {
             stack: "React &bull; Node.js &bull; WhatsApp",

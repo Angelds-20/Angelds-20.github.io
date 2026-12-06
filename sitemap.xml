@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://angelds-20.github.io/</loc>
-        <lastmod>2026-12-05</lastmod>
+        <lastmod>2026-12-06</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
@@ -18,8 +18,8 @@
         </image:image>
         <image:image>
             <image:loc>https://angelds-20.github.io/assets/sushi_kimushi.webp</image:loc>
-            <image:title>Kimushi Sushi — Plataforma Gastronómica y Pedidos WhatsApp</image:title>
-            <image:caption>Menú digital interactivo y pedidos online desarrollado por Ángel Noriega</image:caption>
+            <image:title>Plantilla de restaurante: menú digital y pedidos por WhatsApp</image:title>
+            <image:caption>Plantilla de ejemplo para locales de comida, por Ángel Noriega</image:caption>
         </image:image>
         <image:image>
             <image:loc>https://angelds-20.github.io/assets/barberia_preview.webp</image:loc>
@@ -29,7 +29,7 @@
     </url>
     <url>
         <loc>https://angelds-20.github.io/paginas-web-talca/</loc>
-        <lastmod>2026-12-05</lastmod>
+        <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
         <image:image>
@@ -37,5 +37,22 @@
             <image:title>Página web autoadministrable: el dueño edita su página desde el navegador</image:title>
             <image:caption>Páginas web para negocios en Talca desde $40.000, por Ángel Noriega</image:caption>
         </image:image>
+    </url>
+    <url>
+        <loc>https://angelds-20.github.io/caso-league-of-talca/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://angelds-20.github.io/assets/league_of_talca.webp</image:loc>
+            <image:title>Caso de estudio: League of Talca</image:title>
+            <image:caption>Torneos con Sistema Suizo, Webpay Plus y marketplace multi-vendedor, por Ángel Noriega</image:caption>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://angelds-20.github.io/desarrollo-web-chile/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
     </url>
 </urlset>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caso de estudio: League of Talca · Plataforma con torneos, Webpay y marketplace | Ángel Noriega</title>
+    <meta name="description" content="Cómo diseñé y programé League of Talca: motor de torneos con Sistema Suizo, Webpay Plus con máquina de estados y reserva de stock, marketplace multi-vendedor, RBAC, Netplay WebRTC y arriendos en Laravel. Caso de estudio de Ángel Noriega, desarrollador full-stack en Talca.">
+    <meta name="author" content="Ángel Noriega">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="geo.region" content="CL-ML">
+    <meta name="geo.placename" content="Talca, Chile">
+    <link rel="canonical" href="https://angelds-20.github.io/caso-league-of-talca/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:site_name" content="Ángel Noriega · Desarrollo web y sistemas a medida en Talca">
+    <meta property="og:title" content="Caso de estudio: League of Talca">
+    <meta property="og:description" content="Torneos con Sistema Suizo, Webpay Plus, marketplace multi-vendedor, RBAC y WebRTC: la ingeniería detrás de League of Talca.">
+    <meta property="og:url" content="https://angelds-20.github.io/caso-league-of-talca/">
+    <meta property="og:image" content="https://angelds-20.github.io/assets/league_of_talca.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Caso de estudio: League of Talca">
+    <meta name="twitter:image" content="https://angelds-20.github.io/assets/league_of_talca.webp">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#07070c">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://angelds-20.github.io/caso-league-of-talca/#article",
+          "headline": "Caso de estudio: League of Talca",
+          "description": "Arquitectura y decisiones técnicas de League of Talca: motor de torneos con Sistema Suizo, Webpay Plus con máquina de estados y reserva de stock, marketplace multi-vendedor, control de acceso por roles, servidor Netplay WebRTC y módulo de arriendos en Laravel.",
+          "inLanguage": "es-CL",
+          "image": "https://angelds-20.github.io/assets/league_of_talca.webp",
+          "author": { "@id": "https://angelds-20.github.io/#person" },
+          "publisher": { "@id": "https://angelds-20.github.io/#person" },
+          "about": {
+            "@type": "SoftwareApplication",
+            "name": "League of Talca",
+            "url": "https://leagueoftalca.com",
+            "applicationCategory": "WebApplication",
+            "operatingSystem": "Web"
+          },
+          "mainEntityOfPage": "https://angelds-20.github.io/caso-league-of-talca/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://angelds-20.github.io/#person",
+          "name": "Ángel Noriega",
+          "url": "https://angelds-20.github.io/",
+          "jobTitle": "Desarrollador Full-Stack",
+          "address": { "@type": "PostalAddress", "addressLocality": "Talca", "addressRegion": "Región del Maule", "addressCountry": "CL" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Ángel Noriega", "item": "https://angelds-20.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Caso de estudio: League of Talca", "item": "https://angelds-20.github.io/caso-league-of-talca/" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="../style.css?v=20261206_posicion">
+
+    <style>
+        body { display: block; background: #fff; }
+        .cs-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #e4e4e7; }
+        .cs-header .container { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+        .cs-logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+        .cs-logo b { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; color: #09090b; letter-spacing: -0.018em; }
+        .cs-logo small { font-family: var(--font-sans); font-size: .78rem; color: #71717a; margin-top: 4px; }
+        .cs-header .btn-whatsapp { padding: 10px 18px; font-size: .75rem; width: auto !important; flex: 0 0 auto; }
+
+        .cs-hero { background: #07070c; color: #d4d4d8; padding: 88px 0 72px; }
+        .cs-kicker { color: #ff8a1f; font-weight: 600; font-size: .95rem; margin-bottom: 12px; }
+        .cs-hero h1 { font-family: var(--font-display); font-weight: 800; color: #fff; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 22px; max-width: 16ch; }
+        .cs-lead { font-size: 1.15rem; line-height: 1.6; color: #e4e4e7; max-width: 44em; margin-bottom: 14px; }
+        .cs-rol { color: #a1a1aa; max-width: 44em; margin-bottom: 30px; }
+        .cs-hero figure { margin: 48px 0 0; border-radius: 10px; overflow: hidden; border: 1px solid #27272a; }
+        .cs-hero img { display: block; width: 100%; height: auto; }
+        .cs-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #27272a; border: 1px solid #27272a; border-radius: 8px; overflow: hidden; margin-top: 40px; }
+        .cs-datos div { background: #0d0d14; padding: 20px; }
+        .cs-datos b { display: block; font-family: var(--font-display); font-size: 1.15rem; color: #fff; margin-bottom: 4px; }
+        .cs-datos span { font-size: .85rem; color: #a1a1aa; }
+
+        .cs-seccion { padding: 80px 0; border-bottom: 1px solid #e4e4e7; }
+        .cs-seccion.gris { background: #fafafa; }
+        .cs-seccion h2 { font-family: var(--font-display); font-weight: 800; color: #09090b; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.018em; line-height: 1.1; margin-bottom: 14px; }
+        .cs-intro { color: #52525b; font-size: 1.05rem; line-height: 1.6; max-width: 46em; margin-bottom: 36px; }
+        .cs-tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+        .cs-tabla th, .cs-tabla td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #e4e4e7; vertical-align: top; }
+        .cs-tabla th { width: 28%; color: #09090b; font-weight: 700; }
+        .cs-tabla td { color: #3f3f46; }
+        .cs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .cs-card { border: 1px solid #e4e4e7; border-radius: 6px; padding: 26px; background: #fff; }
+        .cs-card h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: #09090b; margin-bottom: 8px; }
+        .cs-card p, .cs-card li { color: #52525b; font-size: .95rem; line-height: 1.6; }
+        .cs-card ul { padding-left: 18px; margin-top: 10px; display: grid; gap: 6px; }
+        .cs-negocio { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e4e4e7; font-size: .88rem; color: #0369a1; }
+        .cs-estados { font-family: var(--font-mono); font-size: .85rem; background: #09090b; color: #e4e4e7; padding: 20px; border-radius: 6px; overflow-x: auto; line-height: 1.7; margin-top: 16px; white-space: pre; }
+        .cs-problema { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #e4e4e7; border-radius: 6px; overflow: hidden; margin-bottom: 16px; background: #fff; }
+        .cs-problema > div { padding: 22px 24px; }
+        .cs-problema > div:first-child { border-right: 1px solid #e4e4e7; background: #fef2f2; }
+        .cs-problema h3 { font-size: .78rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: #71717a; margin-bottom: 8px; }
+        .cs-problema p { color: #27272a; font-size: .95rem; line-height: 1.6; }
+        .cs-galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .cs-galeria figure { margin: 0; }
+        .cs-galeria img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid #e4e4e7; }
+        .cs-galeria figcaption { font-size: .85rem; color: #52525b; margin-top: 8px; }
+        .cs-nota { font-size: .85rem; color: #71717a; margin-top: 24px; }
+
+        @media (max-width: 860px) {
+            .cs-grid, .cs-problema, .cs-galeria { grid-template-columns: 1fr; }
+            .cs-problema > div:first-child { border-right: 0; border-bottom: 1px solid #e4e4e7; }
+            .cs-datos { grid-template-columns: 1fr 1fr; }
+            .cs-tabla th { width: 38%; }
+            .client-cta-box { flex-direction: column; align-items: flex-start; padding: 36px 24px; }
+        }
+        @media (max-width: 560px) {
+            .cs-header .btn-whatsapp span { display: none; }
+            .cs-hero { padding: 56px 0 48px; }
+            .cs-seccion { padding: 56px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="cs-header">
+    <div class="container">
+        <a class="cs-logo" href="../">
+            <b>NORIEGA</b>
+            <small>Desarrollo web y software · Talca</small>
+        </a>
+        <a class="btn-whatsapp" href="https://wa.me/56953679656?text=Hola%20%C3%81ngel,%20vi%20el%20caso%20League%20of%20Talca%20y%20quiero%20cotizar%20un%20sistema" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> <span>Cotizar un sistema</span>
+        </a>
+    </div>
+</header>
+
+<main>
+    <section class="cs-hero">
+        <div class="container">
+            <p class="cs-kicker">Caso de estudio · Líder de desarrollo</p>
+            <h1>League of Talca: de comunidad gamer a plataforma en producción</h1>
+            <p class="cs-lead">League of Talca reúne a la comunidad gamer y friki del Maule en un solo lugar: torneos, tienda online, marketplace de cosplay, arriendos y juego online desde el navegador. Está en producción en <a href="https://leagueoftalca.com" target="_blank" rel="noopener" style="color:#ff8a1f">leagueoftalca.com</a>.</p>
+            <p class="cs-rol">Mi rol: líder de desarrollo. Diseñé la arquitectura y programé la plataforma completa (base de datos, API, frontend, pagos, servidores y seguridad). El proyecto pertenece a su dueño; yo lo construí y lo mantengo.</p>
+            <div class="lot-acciones">
+                <a href="https://leagueoftalca.com" target="_blank" rel="noopener" class="lot-btn">Visitar leagueoftalca.com</a>
+                <a href="#problemas" class="lot-btn-sec card-detail-btn" style="text-decoration:none">Problemas que resolví</a>
+            </div>
+            <div class="cs-datos">
+                <div><b>3 servicios</b><span>Plataforma principal, Netplay y Arriendos</span></div>
+                <div><b>2 formatos</b><span>Eliminación directa y Sistema Suizo</span></div>
+                <div><b>2 vías de pago</b><span>Webpay Plus y transferencia</span></div>
+                <div><b>52 tests</b><span>Automatizados en el módulo Laravel</span></div>
+            </div>
+            <figure>
+                <img src="../assets/league_of_talca.webp" alt="Portada de League of Talca: plataforma de torneos esports, tienda y cosplay en Talca" width="1440" height="900" decoding="async">
+            </figure>
+        </div>
+    </section>
+
+    <section class="cs-seccion">
+        <div class="container">
+            <h2>Stack real</h2>
+            <p class="cs-intro">Elegí tecnologías que corren rápido en un hosting accesible y que el negocio puede mantener sin depender de servicios caros.</p>
+            <table class="cs-tabla">
+                <tr><th>Frontend</th><td>React 18 + Vite 7, Tailwind CSS, React Router, React Hook Form + Zod, Recharts</td></tr>
+                <tr><th>Backend principal</th><td>PHP 8 nativo con API REST, PDO y lista blanca de columnas, autenticación JWT</td></tr>
+                <tr><th>Base de datos</th><td>MySQL / MariaDB 11.8 en producción, SQLite en desarrollo</td></tr>
+                <tr><th>Pagos</th><td>Transbank Webpay Plus (API REST) y pago por transferencia con revisión en panel</td></tr>
+                <tr><th>Tiempo real</th><td>Microservicio Netplay en Node.js 20 + Socket.IO + señalización WebRTC</td></tr>
+                <tr><th>Módulo de arriendos</th><td>Laravel 11 (Blade + Alpine.js), PHP 8.4, cifrado AES-256 de secretos</td></tr>
+                <tr><th>Infraestructura</th><td>Servidor LiteSpeed (Hostinger Business), Render para Netplay, monitoreo de disponibilidad</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="cs-seccion gris">
+        <div class="container">
+            <h2>Módulos principales</h2>
+            <p class="cs-intro">Cada módulo resuelve un problema que también tienen otros negocios. Debajo de cada uno explico para qué le sirve a una empresa.</p>
+            <div class="cs-grid">
+                <div class="cs-card">
+                    <h3>Motor de torneos</h3>
+                    <p>Inscripciones, llaves de eliminación directa y rondas de Sistema Suizo adaptadas al estándar Play! Pokémon (byes, top cut y puntos de campeonato). Los espectadores ven los resultados actualizarse en vivo, y hay modo transmisión para OBS.</p>
+                    <span class="cs-negocio">En un negocio: agendas, turnos, competencias o cualquier proceso con reglas y etapas automáticas.</span>
+                </div>
+                <div class="cs-card">
+                    <h3>Tienda con Webpay Plus</h3>
+                    <p>Carro, checkout para usuarios e invitados, pago con tarjeta por Webpay o transferencia por WhatsApp. Cada pedido sigue una máquina de estados con historial completo.</p>
+                    <span class="cs-negocio">En un negocio: vender en línea con trazabilidad de cada pedido, sin comisiones de plataformas extranjeras.</span>
+                </div>
+                <div class="cs-card">
+                    <h3>Marketplace multi-vendedor</h3>
+                    <p>Varias tiendas venden en el mismo catálogo con atribución "Por [vendedor]". Cada vendedor ve y edita solo sus productos y pedidos; el backend impone la autoría y bloquea la suplantación. Incluye marketplace de cosplay y mensajería contextual por producto.</p>
+                    <span class="cs-negocio">En un negocio: retail B2B2C, franquicias o sucursales con datos separados.</span>
+                </div>
+                <div class="cs-card">
+                    <h3>Roles y permisos (RBAC)</h3>
+                    <p>Reemplacé el esquema "admin o usuario" por permisos granulares firmados en el token: community manager, árbitro, gestor de ventas o superadmin. El panel muestra solo los módulos que cada perfil puede usar.</p>
+                    <span class="cs-negocio">En un negocio: que recepción, ventas y gerencia vean solo lo que les corresponde.</span>
+                </div>
+                <div class="cs-card">
+                    <h3>Netplay en tiempo real</h3>
+                    <p>Servidor de señalización WebRTC y Socket.IO para que dos personas jueguen online desde el navegador, con endpoint de salud y monitoreo para evitar caídas.</p>
+                    <span class="cs-negocio">En un negocio: chat, seguimiento en vivo o tableros que se actualizan solos.</span>
+                </div>
+                <div class="cs-card">
+                    <h3>Arriendos en Laravel</h3>
+                    <p>Subdominio independiente para arriendos con asignación automática, vencimiento y revocación de acceso, verificación por código OTP y datos sensibles cifrados. Cubierto por 52 tests automatizados (141 aserciones).</p>
+                    <span class="cs-negocio">En un negocio: arriendos, reservas y control de acceso con vencimiento automático.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cs-seccion">
+        <div class="container">
+            <h2>Decisiones técnicas importantes</h2>
+            <p class="cs-intro">Lo que separa una tienda que "funciona en la demo" de una que aguanta ventas reales.</p>
+            <div class="cs-grid">
+                <div class="cs-card">
+                    <h3>El servidor no confía en el navegador</h3>
+                    <p>El monto a cobrar se recalcula desde la base de datos al crear la transacción, y después se compara con el monto que confirma Transbank. Si alguien manipula el precio en su navegador, no le sirve.</p>
+                </div>
+                <div class="cs-card">
+                    <h3>Pagos idempotentes</h3>
+                    <p>Cada pedido tiene un código único. Si el cliente recarga la página de resultado o el pago se confirma dos veces, el sistema lo detecta y no cobra ni descuenta stock de nuevo.</p>
+                </div>
+                <div class="cs-card">
+                    <h3>Reserva temporal de stock</h3>
+                    <p>Al iniciar el pago, el stock queda reservado 15 minutos (30 si es transferencia). Si el pago falla o expira, se libera solo, sin tareas programadas. Así nunca se vende dos veces el último producto.</p>
+                </div>
+                <div class="cs-card">
+                    <h3>Servicios separados</h3>
+                    <p>Netplay y Arriendos viven aparte de la plataforma principal, con su propio ciclo de vida. Si uno falla o se actualiza, la tienda sigue funcionando.</p>
+                </div>
+            </div>
+            <div class="cs-estados" aria-label="Máquina de estados de un pedido con Webpay">pending_payment → paid → processing → packed → shipped → completed
+                                            ↘ ready_for_pickup → completed
+pending_payment → payment_failed | payment_timeout | cancelled
+paid → refunded | stock_issue</div>
+        </div>
+    </section>
+
+    <section class="cs-seccion gris" id="problemas">
+        <div class="container">
+            <h2>Problemas de producción que resolví</h2>
+            <p class="cs-intro">Una plataforma real recibe ataques, bots y fallas que nunca aparecen en un proyecto de práctica.</p>
+
+            <div class="cs-problema">
+                <div><h3>Problema</h3><p>Un tercero registró cuentas falsas con un script (9 cuentas en 54 segundos) y afirmó haber robado los usuarios.</p></div>
+                <div><h3>Solución</h3><p>Análisis de los registros del servidor: el intento de listar usuarios había sido rechazado (HTTP 403) y las contraseñas están cifradas con bcrypt, así que no hubo filtración. Después agregué un honeypot invisible anti-bots y límite de registros por IP.</p></div>
+            </div>
+            <div class="cs-problema">
+                <div><h3>Problema</h3><p>Se publicó una vulnerabilidad crítica en PHP mientras el hosting compartido todavía no actualizaba sus servidores.</p></div>
+                <div><h3>Solución</h3><p>Hardening inmediato con directivas restrictivas de PHP en todos los servicios (subsistema vulnerable desactivado, versión oculta y límites de carga), sin esperar al proveedor.</p></div>
+            </div>
+            <div class="cs-problema">
+                <div><h3>Problema</h3><p>Ataques de fuerza bruta al inicio de sesión, y detrás de un proxy todos los usuarios parecían tener la misma IP.</p></div>
+                <div><h3>Solución</h3><p>Detección de la IP real a través de los encabezados del proxy y bloqueo temporal de 15 minutos tras 5 intentos fallidos (HTTP 429), con mensajes de advertencia progresivos.</p></div>
+            </div>
+            <div class="cs-problema">
+                <div><h3>Problema</h3><p>Las imágenes que subían los usuarios se borraban en cada actualización del sitio.</p></div>
+                <div><h3>Solución</h3><p>Almacenamiento de archivos fuera de la carpeta pública del servidor: sobreviven a cada despliegue y no se pueden ejecutar como código.</p></div>
+            </div>
+            <div class="cs-problema">
+                <div><h3>Problema</h3><p>El servidor gratuito de Netplay se "dormía" y la primera partida tardaba en conectar.</p></div>
+                <div><h3>Solución</h3><p>Endpoint de salud con métricas y monitoreo automático cada pocos minutos para mantenerlo activo.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cs-seccion">
+        <div class="container">
+            <h2>Capturas</h2>
+            <div class="cs-galeria">
+                <figure>
+                    <img src="../assets/lot-torneos.webp" alt="Sección de torneos de League of Talca con formato y premios" loading="lazy" decoding="async" width="960" height="600">
+                    <figcaption>Torneos con llaves y premios</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/lot-cosplay.webp" alt="Marketplace de cosplay de League of Talca" loading="lazy" decoding="async" width="960" height="600">
+                    <figcaption>Marketplace de cosplay</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/lot-juegos.webp" alt="Zona arcade de League of Talca jugable en el navegador" loading="lazy" decoding="async" width="960" height="600">
+                    <figcaption>Zona arcade y Netplay</figcaption>
+                </figure>
+            </div>
+            <p class="cs-nota">El código de League of Talca es privado. Este resumen omite datos internos (credenciales, nombres de bases de datos y registros) por seguridad.</p>
+        </div>
+    </section>
+
+    <section class="cs-seccion">
+        <div class="container">
+            <div class="client-cta-box">
+                <div class="cta-box-content">
+                    <span class="cta-kicker">¿Tu negocio necesita algo así?</span>
+                    <h3 class="cta-heading">Tiendas con Webpay, reservas, inventario o paneles con permisos</h3>
+                    <p class="cta-sub">Sistemas y plataformas a medida desde $450.000, cotizados por módulos. Tiendas online y webs corporativas desde $180.000.</p>
+                </div>
+                <div class="cta-box-actions">
+                    <a href="https://wa.me/56953679656?text=Hola%20%C3%81ngel,%20vi%20el%20caso%20League%20of%20Talca%20y%20quiero%20cotizar%20un%20sistema" target="_blank" rel="noopener" class="btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp
+                    </a>
+                    <a href="../#servicios-pagos" class="btn-email-cta">
+                        <i class="fa-solid fa-tags"></i> Ver servicios y precios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-container">
+        <p>&copy; 2026 Ángel Noriega · Desarrollo web y sistemas a medida en Talca</p>
+        <div class="footer-links">
+            <a href="../">Portafolio</a>
+            <a href="../desarrollo-web-chile/">Desarrollo web en Chile</a>
+            <a href="../paginas-web-talca/">Páginas web en Talca</a>
+            <a href="https://www.linkedin.com/in/angel-noriega-87935038a/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Angelds-20" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
